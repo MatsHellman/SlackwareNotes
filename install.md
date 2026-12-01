@@ -77,8 +77,43 @@ $ adduser <username>
 
 Next up is Steam and multilib which is required to run Steam.
 
+Go to [sbopkg](https://sbopkg.org/) and download the latest package.
+
 ```bash
-
-
-
+$ sudo su
+$ installpkg sbopkg-0.38.3-noarch-1_wsr.tgz # This was the version at the time of writing
+$ sbopkg -r
+# Will sync your libary
+$ sbopkg -p steam # will create the que
+$ cd /var/lib/sbopkg/queues
+$ ls
+steam.sqf
+$ cat steam.sqf # show what is in the que file, not needed just to show what it looks like
+zenity
+steam
+$ sbopkg -i steam.sqf # install the packages in the que
+# We still need multilib on our 64-bit Slackare installation
+# let's look at that in the next part.
 ```
+
+You can find information on the [Slackware Multilib] (https://docs.slackware.com/slackware:multilib) on this page.
+
+```bash
+$ SLACKVER=15.0
+$ pwd
+/root
+$ mkdir multilib
+$ cd multilib
+$ lftp -c "open http://slackware.nl/people/alien/multilib/ ; mirror -c -e ${SLACKVER}"
+$ cd ${SLACKVER}
+$ upgradepkg --reinstall --install-new *.t?z
+$ upgradepkg --install-new slackware64-compat32/*-compat32/*.t?z
+$ emacs /etc/slackpkg/blacklist
+# Add the following to the blacklist file so you wont overwrite what you installed.
+[0-9]+_SBo
+[0-9]+alien
+[0-9]+compat32
+```
+## 4. Installing Wine and BattleNet to play World of Warcraft
+
+<TODO>
