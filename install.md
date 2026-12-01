@@ -96,7 +96,7 @@ $ sbopkg -i steam.sqf # install the packages in the que
 # let's look at that in the next part.
 ```
 
-You can find information on the [Slackware Multilib] (https://docs.slackware.com/slackware:multilib) on this page.
+You can find information on the [Slackware Multilib](https://docs.slackware.com/slackware:multilib) on this page.
 
 ```bash
 $ SLACKVER=15.0
