@@ -71,7 +71,16 @@ $ wget https://us.download.nvidia.com/XFree86/Linux-x86_64/620.73.04/NVIDIA-Linu
 $ chmod +x NVIDIA-Linux-x86_64-620.73.04.run
 $ ./NVIDIA-Linux-x86_64-620.73.04.run # run through the installation
 $ adduser <username>
+``` 
+Next let's make the latest booted kernel always be the default kernel booting so we dont have to select it more than once.
+
+```bash
+$ sudo vim /etc/default/grub
+# Edit the following lines:
+GRUB_DEFAULT=saved
+GRUB_SAVEDEFAULT=true # this one probably doesn't exist so you need to add it
 ```
+Reboot and select your kernel once and on the next boot grub will automatically select it.
 
 ## 3. Setup multilib and Steam
 
